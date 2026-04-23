@@ -1,0 +1,42 @@
+<div class="container">
+  <div class="card form-card">
+    <h2>Guest Entry</h2>
+    <p class="subtitle">Please fill in all fields to enable submission</p>
+
+    <form [formGroup]="guestForm" (ngSubmit)="onSubmitEntry()">
+      
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" formControlName="firstName" placeholder="First Name">
+      </div>
+
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" formControlName="lastName" placeholder="Last Name">
+      </div>
+
+      <div class="form-group">
+        <label>Time</label>
+        <input type="time" formControlName="time">
+      </div>
+
+      <div class="form-group">
+        <label>Purpose</label>
+        <input type="text" formControlName="purpose" placeholder="Reason for visit">
+      </div>
+
+      <div class="form-group">
+        <label>Department</label>
+        <input type="text" formControlName="department" placeholder="Target department">
+      </div>
+
+      <div class="footer-actions">
+        <button type="button" class="btn-outline" (click)="showSelection()">← Back</button>
+        <button type="submit" class="btn-black" [disabled]="guestForm.invalid">
+          Submit Entry
+        </button>
+      </div>
+      
+    </form>
+  </div>
+</div>

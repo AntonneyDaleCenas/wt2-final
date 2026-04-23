@@ -1,0 +1,38 @@
+<div class="page-container">
+
+  <div class="selection-card" *ngIf="!showAdminView">
+    <h2>Select Your Role</h2>
+    <p>Please choose whether you are an admin or a guest to proceed.</p>
+    <div class="btn-row">
+      <button class="btn-black" (click)="toggleView(true)">Admin</button>
+      <button class="btn-outline" routerLink="/guest">Guest</button>
+    </div>
+  </div>
+
+  <div class="login-card" *ngIf="showAdminView">
+    <div class="header">
+      <h2>Admin Login</h2>
+    </div>
+    <p class="subtitle">Enter your credentials to access the dashboard</p>
+
+    <div class="form-body">
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" [(ngModel)]="username" placeholder="Enter username">
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" [(ngModel)]="password" placeholder="Enter password">
+      </div>
+
+      <div class="footer-btns">
+        <button class="btn-back" (click)="toggleView(false)">
+          <span>&larr;</span> Back
+        </button>
+        <button class="btn-login" (click)="onLogin()">Login</button>
+      </div>
+    </div>
+  </div>
+
+</div>

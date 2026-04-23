@@ -1,0 +1,72 @@
+<div class="dashboard-container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="title">
+      <span>🛡️</span>
+      <div>
+        <h1>Guards Entry Dashboard</h1>
+        <p>Guard - Administrator View</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="guard">Guard</button>
+      <button class="logout" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards">
+    <div class="card">
+      <h3>Total Entries</h3>
+      <div class="value">{{ totalEntries }}</div>
+      <p>All time visitors</p>
+    </div>
+
+    <div class="card">
+      <h3>Today's Entries</h3>
+      <div class="value">{{ todayEntries }}</div>
+      <p>Visitors today</p>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-section">
+    <div class="table-header">
+      <div>
+        <h3>Guest Entries</h3>
+        <p>Complete list of all visitor entries</p>
+      </div>
+
+      <input
+        type="text"
+        placeholder="Search by name..."
+        [(ngModel)]="searchTerm"
+        (input)="filterEntries()"
+      />
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div *ngIf="filteredEntries.length === 0" class="empty">
+      <p>No guest entries yet</p>
+    </div>
+
+    <!-- TABLE -->
+    <table *ngIf="filteredEntries.length > 0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let entry of filteredEntries">
+          <td>{{ entry.name }}</td>
+          <td>{{ entry.time }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
